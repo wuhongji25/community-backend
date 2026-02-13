@@ -1,0 +1,19 @@
+server:
+  port: 8080 # 端口不变
+  servlet:
+    context-path: "" # 核心：根路径设为空，去掉默认的/api
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 改你自己的数据库账号密码，库名是我们之前建的community_worker_db
+    url: jdbc:mysql://localhost:3306/community_worker_db?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false
+    username: root
+    password: 123456
+  main:
+    allow-circular-references: true
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  type-aliases-package: com.example.community.entity
